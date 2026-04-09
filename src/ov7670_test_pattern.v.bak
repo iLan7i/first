@@ -1,0 +1,155 @@
+// 可综合的OV7670 640x480竖条纹测试图像生成模块
+// 像素时钟：25MHz（640x480@60Hz标准）
+module ov7670_test_pattern (
+    input           clk_pclk,      // 输入像素时钟（25MHz，FPGA外部/PL侧提供）
+    input           rst_n,         // 异步复位（低有效）
+    output reg      ov7670_href,   // OV7670行同步信号
+    output reg      ov7670_vsync,  // OV7670场同步信号
+    output reg [7:0]ov7670_data,   // OV7670 8位像素数据输出（RGB565分两次传输）
+    output reg      ov7670_pclk    // 输出像素时钟（与输入clk_pclk同步，可选）
+);
+
+// -------------------------- 参数定义 --------------------------
+// 640x480@60Hz VGA时序参数（可综合，无浮点数）
+localparam H_ACTIVE    = 640;    // 行有效像素
+localparam H_FRONT     = 16;     // 行前廊
+localparam H_SYNC      = 96;     // 行同步脉宽
+localparam H_BACK      = 48;     // 行后廊
+localparam H_TOTAL     = H_ACTIVE + H_FRONT + H_SYNC + H_BACK; // 800
+
+localparam V_ACTIVE    = 480;    // 场有效行数
+localparam V_FRONT     = 10;     // 场前廊
+localparam V_SYNC      = 2;      // 场同步脉宽
+localparam V_BACK      = 33;     // 场后廊
+localparam V_TOTAL     = V_ACTIVE + V_FRONT + V_SYNC + V_BACK; // 525
+
+// 竖条纹参数（可配置条纹宽度，单位：像素）
+localparam STRIPE_WIDTH = 10;    // 每10列切换一次黑白条纹
+
+// -------------------------- 内部寄存器 --------------------------
+reg [9:0]  h_cnt;               // 行计数（0~799，10位足够）
+reg [9:0]  v_cnt;               // 场计数（0~524，10位足够）
+reg        byte_sel;            // 字节选择（0:RGB565高字节 1:低字节）
+reg [15:0] pixel_rgb565;        // 16位RGB565像素数据
+
+// -------------------------- 时钟同步与复位 --------------------------
+// 输出像素时钟与输入时钟同步（可选，若外部直接用clk_pclk可省略）
+always @(posedge clk_pclk or negedge rst_n) begin
+    if(!rst_n) begin
+        ov7670_pclk <= 1'b0;
+    end else begin
+        ov7670_pclk <= clk_pclk; // 同步输出，保证时序对齐
+    end
+end
+
+// -------------------------- 行/场计数器 --------------------------
+// 行计数器（0~H_TOTAL-1）
+always @(posedge clk_pclk or negedge rst_n) begin
+    if(!rst_n) begin
+        h_cnt <= 10'd0;
+    end else begin
+        if(h_cnt == H_TOTAL - 1'b1) begin
+            h_cnt <= 10'd0;
+        end else begin
+            h_cnt <= h_cnt + 1'b1;
+        end
+    end
+end
+
+// 场计数器（0~V_TOTAL-1）
+always @(posedge clk_pclk or negedge rst_n) begin
+    if(!rst_n) begin
+        v_cnt <= 10'd0;
+    end else begin
+        if(h_cnt == H_TOTAL - 1'b1) begin // 行计数满则场计数+1
+            if(v_cnt == V_TOTAL - 1'b1) begin
+                v_cnt <= 10'd0;
+            end else begin
+                v_cnt <= v_cnt + 1'b1;
+            end
+        end
+    end
+end
+
+// -------------------------- 字节选择（RGB565分两次传输） --------------------------
+// 每个有效像素对应两个PCLK周期（高字节+低字节）
+always @(posedge clk_pclk or negedge rst_n) begin
+    if(!rst_n) begin
+        byte_sel <= 1'b0;
+    end else begin
+        // 仅在有效行范围内切换字节选择
+        if(ov7670_href) begin
+            byte_sel <= ~byte_sel;
+        end else begin
+            byte_sel <= 1'b0; // 无效行复位为高字节
+        end
+    end
+end
+
+// -------------------------- 竖条纹像素数据生成 --------------------------
+// 1. 生成RGB565格式的竖条纹数据
+always @(*) begin
+    if(rst_n == 1'b0) begin
+        pixel_rgb565 = 16'h0000; // 复位时输出黑色
+    end else begin
+        // 仅在有效像素区域（640x480）生成条纹
+        if((v_cnt >= V_SYNC + V_BACK) && (v_cnt < V_SYNC + V_BACK + V_ACTIVE) &&
+           (h_cnt >= H_SYNC + H_BACK) && (h_cnt < H_SYNC + H_BACK + H_ACTIVE)) begin
+            // 计算当前列位置（有效列：0~639）
+            reg [9:0] col_pos;
+            col_pos = h_cnt - (H_SYNC + H_BACK);
+            // 每STRIPE_WIDTH列切换一次黑白条纹
+            if((col_pos / STRIPE_WIDTH) % 2 == 0) begin
+                pixel_rgb565 = 16'hFFFF; // 白色（RGB565：11111 111111 11111）
+            end else begin
+                pixel_rgb565 = 16'h0000; // 黑色
+            end
+        end else begin
+            pixel_rgb565 = 16'h0000; // 非有效区域输出黑色
+        end
+    end
+end
+
+// 2. 分字节输出8位数据（符合OV7670时序）
+always @(posedge clk_pclk or negedge rst_n) begin
+    if(!rst_n) begin
+        ov7670_data <= 8'd0;
+    end else begin
+        if(byte_sel == 1'b0) begin
+            ov7670_data <= pixel_rgb565[15:8]; // 输出高字节
+        end else begin
+            ov7670_data <= pixel_rgb565[7:0];  // 输出低字节
+        end
+    end
+end
+
+// -------------------------- HREF/VSYNC信号生成 --------------------------
+// VSYNC：场同步（低有效，符合OV7670时序）
+always @(posedge clk_pclk or negedge rst_n) begin
+    if(!rst_n) begin
+        ov7670_vsync <= 1'b1;
+    end else begin
+        if(v_cnt < V_SYNC) begin
+            ov7670_vsync <= 1'b0; // 场同步脉冲（低电平）
+        end else begin
+            ov7670_vsync <= 1'b1;
+        end
+    end
+end
+
+// HREF：行同步（高有效，仅有效像素区域为高）
+always @(posedge clk_pclk or negedge rst_n) begin
+    if(!rst_n) begin
+        ov7670_href <= 1'b0;
+    end else begin
+        // 有效行+有效列时HREF为高
+        if((v_cnt >= V_SYNC + V_BACK) && (v_cnt < V_SYNC + V_BACK + V_ACTIVE) &&
+           (h_cnt >= H_SYNC + H_BACK) && (h_cnt < H_SYNC + H_BACK + H_ACTIVE)) begin
+            ov7670_href <= 1'b1;
+        end else begin
+            ov7670_href <= 1'b0;
+        end
+    end
+end
+
+endmodule

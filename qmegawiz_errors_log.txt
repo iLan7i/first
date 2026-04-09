@@ -1,0 +1,22 @@
+
+
+H:/xilinx/logic_project/ov7670_cyclonev/ov7670_RAM_VGA/pll/pll_0002.v
+
+Mar 02 08PM:12:56>: MegaWizard Plug-In Manager does not recognize H:/xilinx/logic_project/ov7670_cyclonev/ov7670_RAM_VGA/pll/pll_0002.v as a wizard-generated
+custom megafunction variation.
+
+Do you want to use a wizard to overwrite it?
+
+H:/xilinx/logic_project/ov7670_cyclonev/ov7670_RAM_VGA/pll/pll_0002.v
+
+Mar 02 08PM:13:31>: MegaWizard Plug-In Manager does not recognize H:/xilinx/logic_project/ov7670_cyclonev/ov7670_RAM_VGA/pll/pll_0002.v as a wizard-generated
+custom megafunction variation.
+
+Do you want to use a wizard to overwrite it?
+
+H:/xilinx/logic_project/ov7670_cyclonev/ov7670_RAM_VGA/pll/pll_0002.v
+
+Mar 02 08PM:13:32>: MegaWizard Plug-In Manager does not recognize H:/xilinx/logic_project/ov7670_cyclonev/ov7670_RAM_VGA/pll/pll_0002.v as a wizard-generated
+custom megafunction variation.
+
+Do you want to use a wizard to overwrite it?

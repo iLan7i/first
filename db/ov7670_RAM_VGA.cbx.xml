@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="ov7670_RAM_VGA">
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[0]" CBX_FILE_NAME="add_sub_qhc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[8]" CBX_FILE_NAME="add_sub_ajc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|sld_offload_buffer_mgr:\stp_non_zero_depth_offload_gen:stp_offload_buff_mgr_inst|LPM_COUNTER:read_pointer_counter" CBX_FILE_NAME="cntr_3vi.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|RAM1:u_RAM1|altsyncram:altsyncram_component" CBX_FILE_NAME="altsyncram_fus1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[10]" CBX_FILE_NAME="add_sub_cjc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[1]" CBX_FILE_NAME="add_sub_shc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[9]" CBX_FILE_NAME="add_sub_bjc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|sld_offload_buffer_mgr:\stp_non_zero_depth_offload_gen:stp_offload_buff_mgr_inst|LPM_COUNTER:status_advance_pointer_counter" CBX_FILE_NAME="cntr_59i.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|RAM1:u_RAM2|altsyncram:altsyncram_component" CBX_FILE_NAME="altsyncram_fus1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[2]" CBX_FILE_NAME="add_sub_thc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|RAM1:u_RAM3|altsyncram:altsyncram_component" CBX_FILE_NAME="altsyncram_fus1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[3]" CBX_FILE_NAME="add_sub_uhc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[7]" CBX_FILE_NAME="add_sub_9jc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|ov7xxx_init:ov7xxx_init|single_port_rom:single_port_rom|altsyncram:rom_rtl_0" CBX_FILE_NAME="altsyncram_fje1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|altdpram:\stp_non_zero_ram_gen:attribute_mem_gen:attribute_mem|lpm_decode:wdecoder" CBX_FILE_NAME="decode_vnf.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|sld_offload_buffer_mgr:\stp_non_zero_depth_offload_gen:stp_offload_buff_mgr_inst|LPM_COUNTER:status_read_pointer_counter" CBX_FILE_NAME="cntr_kri.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|RAM1:u_RAM4|altsyncram:altsyncram_component" CBX_FILE_NAME="altsyncram_fus1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|VIP_Matrix_Generate_3X3_8Bit:u_VIP_Matrix_Generate_3X3_8Bit|line_shift_RAM_8bit:u_Line_Shift_RAM_8Bit|ram0:u_ram_1024x8_1|altsyncram:altsyncram_component" CBX_FILE_NAME="altsyncram_tnt1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[4]" CBX_FILE_NAME="add_sub_vhc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|RAM1:u_RAM5|altsyncram:altsyncram_component" CBX_FILE_NAME="altsyncram_fus1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|VIP_Matrix_Generate_3X3_8Bit:u_VIP_Matrix_Generate_3X3_8Bit|line_shift_RAM_8bit:u_Line_Shift_RAM_8Bit|ram0:u_ram_1024x8_2|altsyncram:altsyncram_component" CBX_FILE_NAME="altsyncram_tnt1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[5]" CBX_FILE_NAME="add_sub_0ic.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|altsyncram:\stp_non_zero_ram_gen:stp_buffer_ram" CBX_FILE_NAME="altsyncram_2584.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|VIP_Sobel_Edge_Detector:VIP_Sobel_Edge_Detector1|sqrt:u_SQRT|altsqrt:ALTSQRT_component|lpm_add_sub:subtractors[6]" CBX_FILE_NAME="add_sub_1ic.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|altdpram:\stp_non_zero_ram_gen:attribute_mem_gen:attribute_mem|lpm_mux:mux" CBX_FILE_NAME="mux_ilc.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|ov7670_RAM_VGA|sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|sld_offload_buffer_mgr:\stp_non_zero_depth_offload_gen:stp_offload_buff_mgr_inst|LPM_COUNTER:\adv_point_3_and_more:advance_pointer_counter" CBX_FILE_NAME="cntr_19i.tdf"/>
+	</PROJECT>
+</LOG_ROOT>

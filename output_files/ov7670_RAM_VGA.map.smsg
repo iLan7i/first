@@ -1,0 +1,2 @@
+Info (10281): Verilog HDL Declaration information at i2c_control.v(32): object "ack" differs only in case from object "ACK" in the same scope
+Warning (10268): Verilog HDL information at ov7670_test_pattern.v(99): always construct contains both blocking and non-blocking assignments
